@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Shop</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -13,6 +13,11 @@
         </div>
         <div class="header-inner">
             <div class="header-start">
+                <button class="menu-toggle" type="button" aria-label="Open menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
                 <h1>SHOP.CO</h1>
                 <nav class="header-start-nav">
                     <a href="#">Shop</a>
@@ -149,6 +154,108 @@
             </div>
             <button class="view-all" type="button">View All</button>
         </section>
+
+        <section class="dress-style-section" aria-label="Browse by dress style">
+            <img src="img/dress-style.svg" alt="Browse by dress style: Casual, Formal, Party, and Gym">
+        </section>
+
+        <section class="customers-section" aria-labelledby="customers-title">
+            <div class="customers-heading">
+                <h2 class="section-title" id="customers-title">Our Happy Customers</h2>
+                <div class="customer-controls" aria-label="Customer reviews">
+                    <button type="button" data-direction="previous" aria-label="Previous reviews">&larr;</button>
+                    <button type="button" data-direction="next" aria-label="Next reviews">&rarr;</button>
+                </div>
+            </div>
+            <div class="customer-track">
+                <img src="img/customers/1.svg" alt="Customer review from Sarah M.">
+                <img src="img/customers/2.svg" alt="Customer review from Alex K.">
+                <img src="img/customers/3.svg" alt="Customer review from James L.">
+            </div>
+        </section>
     </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <section class="newsletter" aria-labelledby="newsletter-title">
+                <h2 id="newsletter-title">Stay up to date about<br>our latest offers</h2>
+                <form class="newsletter-form">
+                    <label class="newsletter-email">
+                        <span class="newsletter-email-icon" aria-hidden="true">&#9993;</span>
+                        <span class="visually-hidden">Email address</span>
+                        <input type="email" placeholder="Enter your email address">
+                    </label>
+                    <button type="submit">Subscribe to Newsletter</button>
+                </form>
+            </section>
+
+            <div class="footer-columns">
+                <div class="footer-brand">
+                    <a class="footer-logo" href="#">SHOP.CO</a>
+                    <p>We have clothes that suits your style and which you're proud to wear. From women to men.</p>
+                    <nav class="social-links" aria-label="Social media">
+                        <a class="social-link" href="#" aria-label="Twitter"><img src="img/social-media/1.svg" alt=""></a>
+                        <a class="social-link" href="#" aria-label="Facebook"><img src="img/social-media/2.svg" alt=""></a>
+                        <a class="social-link" href="#" aria-label="Instagram"><img src="img/social-media/3.svg" alt=""></a>
+                        <a class="social-link" href="#" aria-label="GitHub"><img src="img/social-media/4.svg" alt=""></a>
+                    </nav>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <a href="#">About</a>
+                    <a href="#">Features</a>
+                    <a href="#">Works</a>
+                    <a href="#">Career</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Help</h3>
+                    <a href="#">Customer Support</a>
+                    <a href="#">Delivery Details</a>
+                    <a href="#">Terms &amp; Conditions</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+                <div class="footer-column">
+                    <h3>FAQ</h3>
+                    <a href="#">Account</a>
+                    <a href="#">Manage Deliveries</a>
+                    <a href="#">Orders</a>
+                    <a href="#">Payments</a>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <a href="#">Free eBooks</a>
+                    <a href="#">Development Tutorial</a>
+                    <a href="#">How to - Blog</a>
+                    <a href="#">YouTube Playlist</a>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>Shop.co &copy; 2000-2023, All Rights Reserved</p>
+                <div class="payment-methods" aria-label="Accepted payment methods">
+                    <img src="img/bank-cards/1.svg" alt="Visa">
+                    <img src="img/bank-cards/2.svg" alt="Mastercard">
+                    <img src="img/bank-cards/3.svg" alt="PayPal">
+                    <img src="img/bank-cards/4.svg" alt="Apple Pay">
+                    <img src="img/bank-cards/5.svg" alt="Google Pay">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const customerTrack = document.querySelector(".customer-track");
+
+        document.querySelectorAll(".customer-controls button").forEach((button) => {
+            button.addEventListener("click", () => {
+                const direction = button.dataset.direction === "next" ? 1 : -1;
+                customerTrack.scrollBy({
+                    left: direction * customerTrack.clientWidth,
+                    behavior: "smooth"
+                });
+            });
+        });
+    </script>
 </body>
 </html>
